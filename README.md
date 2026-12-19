@@ -132,7 +132,7 @@
 
 ## License
 
-Released as free and open-source software under the **MIT License** — see [LICENSE](LICENSE) for full text and [FDROID.md](FDROID.md) for F-Droid build & packaging metadata.
+Released as free and open-source software under the **MIT License** — see [LICENSE](LICENSE) for full text.
 
 ---
 
