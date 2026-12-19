@@ -1,0 +1,12 @@
+Folder Copy is a lightweight, 100% offline, open-source utility for copying and synchronizing folders between an Android device and any NAS (Synology, TrueNAS, QNAP, Unraid, Windows Share, Samba), SD card, or local directory.
+
+Key Features:
+• Multi-Source to Single Destination: Combine multiple local or remote source folders into one destination folder, either merged into the root or separated into subfolders.
+• Subfolder Exclusion: Ignore unwanted subdirectories such as .thumbnails, cache, or Raw.
+• Universal Storage & NAS Support: Works seamlessly with Android's Storage Access Framework (SAF — compatible with CIFS Documents Provider and Material Files for SMB/CIFS/NFS shares) as well as Direct Mount/File Paths (/mnt/nfs/..., /storage/...).
+• 100% Offline & Zero Tracking: Declares no INTERNET permission and makes zero external network connections. Includes a built-in active socket auditor for complete transparency.
+• Wi-Fi-Only & SSID Protection: Restrict transfers to Wi-Fi and optionally lock profiles to specific trusted Wi-Fi SSIDs.
+• Multi-Threaded & Adaptive I/O Engine: Hardware-aware worker thread scaling (1x–Nx), configurable stream buffers (64 KB–1024 KB), bulk SAF cursor scanning, and adaptive sequential streaming for large video files to prevent NAS disk thrashing.
+• Recurring Background Schedules: Automate single profiles or multi-profile bundles (Every X Hours, Daily at HH:MM, or Weekly) via Android WorkManager with charging and battery constraints.
+• Encrypted Profile Backups: Export and append-import profiles, schedules, and settings as JSON, optionally encrypted with AES-256-GCM.
+• Accessible & Multilingual: Dark theme by default (with Light theme option) and 16 built-in UI languages including RTL support.

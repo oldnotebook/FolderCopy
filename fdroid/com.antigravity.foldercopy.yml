@@ -1,0 +1,26 @@
+Categories:
+  - System
+  - Connectivity
+License: MIT
+SourceCode: https://github.com/oldnotebook/FolderCopy
+IssueTracker: https://github.com/oldnotebook/FolderCopy/issues
+Donate: https://venmo.com/Naters-V
+Monero: 82zBLj68CdAizAbjpdm3s75yUZWXcoYwNcPQCyk46RhkK9XeKaZP36u3YdQasxSuqSZ15grnSSAby4NNFauGTXz12aXip7K
+
+AutoName: Folder Copy
+
+RepoType: git
+Repo: https://github.com/oldnotebook/FolderCopy.git
+
+Builds:
+  - versionName: '1.0'
+    versionCode: 1
+    commit: v1.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '1.0'
+CurrentVersionCode: 1

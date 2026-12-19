@@ -1,0 +1,7 @@
+Initial F-Droid release (v1.0):
+• Multi-source to single-destination folder sync with subfolder exclusions
+• SAF (CIFS Documents Provider / Material Files) and direct path support
+• Multi-threaded transfers with adaptive I/O auto-tuning and dry-run preview
+• Scheduled background syncs via WorkManager and Wi-Fi SSID filtering
+• Optional AES-256-GCM encrypted profile backup/import and 16 UI languages
+• 100% offline (no INTERNET permission) under the MIT License
