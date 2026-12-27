@@ -16,5 +16,9 @@ local.properties
 /captures
 .externalNativeBuild
 .cxx
+
+# Release signing secrets (never commit these!)
 *.keystore
 *.jks
+keystore.properties
+play-service-account.json

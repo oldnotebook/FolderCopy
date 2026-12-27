@@ -1,23 +1,74 @@
+import java.util.Properties
+
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.compose.compiler)
 }
 
+val keystorePropsFile = rootProject.file("keystore.properties")
+val keystoreProps = Properties().apply {
+  if (keystorePropsFile.exists()) {
+    keystorePropsFile.inputStream().use { load(it) }
+  }
+}
+
+val signingStorePath: String? =
+  System.getenv("SIGNING_KEYSTORE_PATH") ?: keystoreProps.getProperty("storeFile")
+val signingStorePassword: String? =
+  System.getenv("SIGNING_STORE_PASSWORD") ?: keystoreProps.getProperty("storePassword")
+val signingKeyAlias: String? =
+  System.getenv("SIGNING_KEY_ALIAS") ?: keystoreProps.getProperty("keyAlias")
+val signingKeyPassword: String? =
+  System.getenv("SIGNING_KEY_PASSWORD") ?: keystoreProps.getProperty("keyPassword")
+
+val hasReleaseSigning =
+  !signingStorePath.isNullOrBlank() &&
+    !signingStorePassword.isNullOrBlank() &&
+    !signingKeyAlias.isNullOrBlank() &&
+    !signingKeyPassword.isNullOrBlank() &&
+    rootProject.file(signingStorePath).exists()
+
 android {
-  namespace = "com.antigravity.foldercopy"
+  namespace = "io.github.oldnotebook.foldercopy"
   compileSdk = 36
   defaultConfig {
-    applicationId = "com.antigravity.foldercopy"
+    applicationId = "io.github.oldnotebook.foldercopy"
     minSdk = 26
     targetSdk = 36
     versionCode = 1
     versionName = "1.0"
   }
 
+  flavorDimensions += "distribution"
+  productFlavors {
+    create("play") {
+      dimension = "distribution"
+      buildConfigField("boolean", "ALLOW_DIRECT_PATHS", "false")
+    }
+    create("fdroid") {
+      dimension = "distribution"
+      buildConfigField("boolean", "ALLOW_DIRECT_PATHS", "true")
+    }
+  }
+
+  signingConfigs {
+    if (hasReleaseSigning) {
+      create("release") {
+        storeFile = rootProject.file(signingStorePath!!)
+        storePassword = signingStorePassword
+        keyAlias = signingKeyAlias
+        keyPassword = signingKeyPassword
+      }
+    }
+  }
+
   buildTypes {
     release {
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+      if (hasReleaseSigning) {
+        signingConfig = signingConfigs.getByName("release")
+      }
     }
   }
   dependenciesInfo {
@@ -32,7 +83,7 @@ android {
   buildFeatures {
     compose = true
     aidl = false
-    buildConfig = false
+    buildConfig = true
     shaders = false
   }
 

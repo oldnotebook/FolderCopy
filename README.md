@@ -28,7 +28,7 @@
 
 - **Encrypted Single-File Export & Multi-File Append Import**: Save all profile settings to a single `.json` file via a cancelable **Save to File...** dialog (optionally encrypted with AES-256-GCM and a hidden/revealable password), and import one or multiple backup files via **Open File(s)...** to append to your current profile list.
 
-- **Safety Confirmations, Network Transparency, 16 Languages & Themes**: Includes confirmation prompts before running **Sync All** or deleting any profile/schedule, a live **Network Transparency & Active Connections** socket auditor in the **Debug & Logs** tab (verifying `0` app network sockets and no `INTERNET` permission), a filterable diagnostic log viewer, **16 selectable spoken UI languages** (plus System Default and RTL support for Arabic), an easy-on-the-eyes Dark Theme default (with Light Theme in Settings), and Venmo / CashApp / Monero donation links.
+- **Safety Confirmations, Network Transparency, 16 Languages & Themes**: Includes confirmation prompts before running **Sync All** or deleting any profile/schedule, a live **Network Transparency & Active Connections** socket auditor in the **Debug & Logs** tab (verifying `0` app network sockets and no `INTERNET` permission), a filterable diagnostic log viewer, **16 selectable spoken UI languages** (plus System Default and RTL support for Arabic), an easy-on-the-eyes Dark Theme default (with Light Theme in Settings), and optional Venmo / CashApp / Monero tip links.
 
 ---
 
@@ -130,9 +130,9 @@
 
 ---
 
-## License
+## License & Privacy
 
-Released as free and open-source software under the **MIT License** — see [LICENSE](LICENSE) for full text.
+Released as free and open-source software under the **MIT License** — see [LICENSE](LICENSE) for full text and [PRIVACY_POLICY.md](PRIVACY_POLICY.md) for the privacy policy.
 
 ---
 
@@ -140,10 +140,10 @@ Released as free and open-source software under the **MIT License** — see [LIC
 
 All carbon emissions generated from designing, generating, compiling, and testing **Folder Copy** are tracked below and will be offset when the application goes live:
 
-- **AI Code Generation & Reasoning (55 turns)**: `~64.8 g CO2e` (`~0.171 kWh` datacenter compute)
+- **AI Code Generation & Reasoning (57 turns)**: `~68.4 g CO2e` (`~0.181 kWh` datacenter compute)
 
-- **SDK/System Image Downloads, 44 Gradle Builds & Physical Device / Emulator Testing**: `~81.6 g CO2e` (`~0.217 kWh` workstation & network energy)
+- **SDK/System Image Downloads, 46 Gradle Builds & Physical Device / Emulator Testing**: `~83.0 g CO2e` (`~0.221 kWh` workstation & network energy)
 
-- **Cumulative Development Emissions to Date**: **`146.4 g CO2e` (`0.1464 kg CO2e` / `~0.388 kWh`)** — *updated automatically on every build and change.*
+- **Cumulative Development Emissions to Date**: **`151.4 g CO2e` (`0.1514 kg CO2e` / `~0.402 kWh`)** — *updated automatically on every build and change.*
 
 </div>
